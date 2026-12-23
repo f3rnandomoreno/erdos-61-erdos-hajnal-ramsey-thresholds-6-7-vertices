@@ -1,0 +1,4 @@
+>A geng44 -d0D16 n=17 e=0-136
+>Z 1 graphs generated in 1385.18 sec
+# command: LEVELS=r44_ nice -n 15 geng44 17 > r44_17.g6   (geng built with -DPRUNE=prune44)
+# wall time 23 min 06 s; the per-order files r44_1.g6 ... r44_16.g6 are canonised in canon_geng.log

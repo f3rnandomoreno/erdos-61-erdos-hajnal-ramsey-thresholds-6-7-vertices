@@ -1,0 +1,587 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Erd\H{o}s--Hajnal Ramsey thresholds $T_H(4)$\\ for all graphs on six and seven vertices}
+\author{Fernando Moreno Ruiz}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a graph $H$, let $T_H(4)$ be the least $N$ such that every graph on $N$
+vertices with no induced copy of $H$ contains a $K_4$ or an independent set of
+size four. This finite, level-four version of the Erd\H{o}s--Hajnal conjecture
+(Erd\H{o}s Problem~\#61) appears in a working report of \emph{Erd\H{o}s Problem a
+Day}. The report shows that $T_H(4)=18$ for the 104 graphs $H$ on six vertices
+that are not induced subgraphs of the Paley graph $P_{17}$, and gives no value
+for the other 52. We determine $T_H(4)$ for every graph on six and on seven
+vertices. On six vertices those 52 values are $13$ (8 graphs), $14$ (34),
+$15$ (4) and $16$ (6). On seven vertices the values $14,15,16,17,18$ occur for
+$20,40,52,4$ and $928$ of the $1044$ graphs. We also prove two general
+facts. First, $T_H(4)=18$ if and only if $H$ is not an induced subgraph of
+$P_{17}$. Second, if $H$ has at most 16 vertices and is induced in $P_{17}$,
+then $T_H(4)=17$ if and only if $H$ is not induced in the one $(4,4)$-graph on
+16 vertices that is not $P_{17}$ minus a vertex. The computation generates all
+$3\,432\,184$ $(4,4)$-graphs with a program that uses neither nauty nor any
+catalogue, and it agrees with McKay's catalogue and with nauty's \texttt{geng}.
+An independent referee computation by SAT confirms every value.
+This is a finite result and says nothing about the Erd\H{o}s--Hajnal exponent.
+\end{abstract}
+
+\section{Introduction}
+
+The Erd\H{o}s--Hajnal conjecture~\cite{EH} states that for every graph $H$
+there is $c(H)>0$ such that every graph on $n$ vertices with no induced copy of
+$H$ has a clique or an independent set of size at least $n^{c(H)}$. It is
+Erd\H{o}s Problem~\#61. The working report~\cite{EPD} on this problem, from
+\emph{Erd\H{o}s Problem a Day}, considers the finite threshold
+\[
+T_H(4)=\min\{N:\ \text{every induced-$H$-free graph on $N$ vertices has a $K_4$ or
+a $\overline{K_4}$}\}.
+\]
+Since $R(4,4)=18$~\cite{GG}, every graph on 18 vertices has a $K_4$ or a
+$\overline{K_4}$, so $T_H(4)\le 18$ for every $H$. The report shows that the
+Paley graph $P_{17}$ omits exactly 104 of the 156 isomorphism types on six
+vertices as induced subgraphs. For these 104 types it concludes that
+$T_H(4)=18$. It leaves the other 52 types without a value.
+
+In the language of Alecu, Atminas, Lozin and Zamaraev~\cite{AALZ}, $T_H(4)$ is
+the Ramsey number $R_X(4,4)$ of the hereditary class $X$ of graphs with no
+induced~$H$.
+
+\paragraph{Results.} We compute $T_H(4)$ for every graph $H$ on six vertices
+and every graph on seven vertices (Theorem~\ref{thm:tables} and
+Tables~\ref{tab:six}--\ref{tab:seven}):
+
+\begin{center}
+\begin{tabular}{lcccccc}
+$T_H(4)$ & 13 & 14 & 15 & 16 & 17 & 18\\ \hline
+graphs on 6 vertices (156) & 8 & 34 & 4 & 6 & 0 & 104\\
+graphs on 7 vertices (1044) & 0 & 20 & 40 & 52 & 4 & 928
+\end{tabular}
+\end{center}
+
+The 104 six-vertex types with value 18 are exactly those of the report. We
+also prove two lemmas valid for graphs $H$ of any order.
+\begin{itemize}
+\item Lemma~\ref{lem:p17}: the value 18 occurs exactly for the graphs that are
+not induced in $P_{17}$.
+\item Lemma~\ref{lem:b16}: the value 17 is decided by a single graph, $b_{16}$,
+the $(4,4)$-graph on 16 vertices that is not $P_{17}$ minus a vertex.
+\end{itemize}
+So the 52 types to which the report gives no value are exactly the six-vertex graphs
+induced in $P_{17}$. None of them has value 17, because $b_{16}$ contains all
+of them.
+
+The values come from an exhaustive generation of all $(4,4)$-graphs, that
+is, graphs with no $K_4$ and no independent set of size four. The generation
+uses our own canonical form and was cross-checked in three ways
+(Section~\ref{sec:method}). Every value below 18 comes with an explicit witness
+that is checked by brute force. A referee recomputed all values by a different
+method, SAT with symmetry breaking, and checked Lemmas~1--4
+(Section~\ref{sec:referee}).
+
+\paragraph{What this is not.} This is a finite table at level $k=4$. It gives
+no information about the exponent $c(H)$ in the Erd\H{o}s--Hajnal conjecture.
+
+\section{Definitions and encoding}\label{sec:defs}
+
+A \emph{$(4,4)$-graph} is a graph with no $K_4$ and no independent set of size
+four. Being induced-$H$-free is a hereditary property: if a graph has no
+induced $H$, neither does any of its induced subgraphs. Hence
+\begin{equation}\label{eq:T}
+T_H(4)=1+\max\{n:\ \text{some $(4,4)$-graph on $n$ vertices has no induced } H\},
+\end{equation}
+and the set of such $n$ is an initial segment of $\{1,\dots,17\}$. When $H$ has
+a $K_4$ or a $\overline{K_4}$, every $(4,4)$-graph is $H$-free and $T_H(4)=18$.
+
+\paragraph{Encoding of the types.} A graph $H$ on vertices $0,\dots,5$ is
+encoded by 15 bits. Bit $b$ records the $b$-th pair in the order
+\[
+01,02,03,04,05,12,13,14,15,23,24,25,34,35,45,
+\]
+so \textbf{bit 0 is the pair $01$} and bit 14 is the pair $45$. The \emph{code}
+of an isomorphism type is the least such integer over all $6!$ labellings,
+written as four hexadecimal digits. This is the encoding of the
+report~\cite{EPD}. For example, $C_6$ is \texttt{0758}, $\overline{C_6}$ is
+\texttt{1bbc} and $P_6$ is \texttt{02b4}. Graphs on seven vertices are encoded
+in the same way: 21 bits in the order $01,\dots,06,12,\dots,56$, and six
+hexadecimal digits. Witnesses are given in graph6 format.
+
+\section{Two lemmas on $P_{17}$}\label{sec:lemmas}
+
+The Paley graph $P_{17}$ has vertex set $\mathbb{Z}_{17}$. Two vertices $x$ and
+$y$ are adjacent when $x-y$ is a nonzero square, that is, when
+$x-y\in\{\pm1,\pm2,\pm4,\pm8\}$. We use the following facts.
+\begin{itemize}
+\item[(F1)] $R(4,4)=18$ (Greenwood and Gleason~\cite{GG}).
+\item[(F2)] $P_{17}$ is the only $(4,4)$-graph on 17 vertices (Kalbfleisch~\cite{Ka}).
+\item[(F3)] There are exactly two $(4,4)$-graphs on 16 vertices.
+\end{itemize}
+Facts (F1) and (F2) are stated in Radziszowski's survey~\cite{Rad} (revision
+18), Section~2.1(b) and~(d). The survey attributes the enumeration of all
+$(4,4)$-graphs to McKay and Radziszowski~\cite{MR}, but it does not give the
+number of graphs on 16 vertices. We take (F3) from McKay's
+catalogue~\cite{McK}, which lists the $(4,4)$-graphs by order. We have not
+checked the count in~\cite{MR} itself.
+All three facts are also reproduced by our computation (Section~\ref{sec:method}).
+\begin{itemize}
+\item Level 17 of the generation consists of one graph, whose canonical form is
+that of $P_{17}$.
+\item Level 18 is empty: no extension of $P_{17}$ by one vertex is a
+$(4,4)$-graph.
+\item Level 16 consists of two graphs. One is $P_{17}-v$. We call the other one
+$b_{16}$ (graph6 in \texttt{witnesses/named\_graphs.g6}).
+\end{itemize}
+The map $x\mapsto x+1$ is an automorphism of $P_{17}$, so $P_{17}$ is
+vertex-transitive.
+
+\begin{lemma}[complements]\label{lem:comp}
+$T_H(4)=T_{\overline H}(4)$ for every graph $H$.
+\end{lemma}
+\begin{proof}
+A graph $G$ is a $(4,4)$-graph if and only if $\overline G$ is. Also, $G$ has no
+induced $H$ if and only if $\overline G$ has no induced $\overline H$. Now apply
+\eqref{eq:T}.
+\end{proof}
+
+\begin{lemma}[heredity]\label{lem:her}
+If $H$ is an induced subgraph of $H'$, then $T_H(4)\le T_{H'}(4)$.
+\end{lemma}
+\begin{proof}
+Every graph with no induced $H$ has no induced $H'$.
+\end{proof}
+
+\begin{lemma}\label{lem:p17}
+For every graph $H$: $T_H(4)=18$ if and only if $H$ is not an induced subgraph
+of $P_{17}$.
+\end{lemma}
+\begin{proof}
+By (F1), $T_H(4)\le18$. Suppose first that $P_{17}$ has no induced $H$. Then
+$P_{17}$ is a $(4,4)$-graph on 17 vertices without induced $H$, and
+\eqref{eq:T} gives $T_H(4)\ge 18$. Conversely, suppose $T_H(4)=18$. By
+\eqref{eq:T} there is a $(4,4)$-graph on 17 vertices with no induced $H$. By
+(F2) that graph is $P_{17}$.
+\end{proof}
+
+\begin{lemma}\label{lem:b16}
+Let $H$ be a graph on at most 16 vertices that is induced in $P_{17}$. Then
+$T_H(4)\le 17$, and $T_H(4)=17$ if and only if $b_{16}$ has no induced $H$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:p17}, $T_H(4)\le17$. By \eqref{eq:T} and (F3), $T_H(4)=17$
+if and only if $P_{17}-v$ or $b_{16}$ has no induced $H$. A copy of $H$ in
+$P_{17}$ misses some vertex $w$, because $|H|\le16$. A translation of
+$\mathbb{Z}_{17}$ maps $w$ to $v$ and the copy of $H$ into $P_{17}-v$. So
+$P_{17}-v$ contains $H$, and only $b_{16}$ can omit it.
+\end{proof}
+
+\begin{corollary}\label{cor:no17}
+No graph on six vertices has $T_H(4)=17$. Exactly four graphs on seven
+vertices do: \texttt{009a63}, \texttt{00ad33}, \texttt{01b5f7} and
+\texttt{01b5fa}.
+\end{corollary}
+\begin{proof}
+This follows from Lemma~\ref{lem:b16} and a computation
+(\texttt{logs/analysis.log}). On six vertices, $b_{16}$ induces 76 types,
+including all 52 induced by $P_{17}$. On seven vertices, $P_{17}$ induces 116
+types and $b_{16}$ induces 240, and exactly the four listed types of $P_{17}$
+are missing from $b_{16}$.
+\end{proof}
+
+\section{The tables}\label{sec:tables}
+
+\begin{theorem}[computation]\label{thm:tables}
+The values of $T_H(4)$ for all 156 graphs $H$ on six vertices are those in
+Tables~\ref{tab:six} and~\ref{tab:eighteen}. The values for all 1044 graphs on
+seven vertices are those summarised in Table~\ref{tab:seven}.
+\end{theorem}
+
+Theorem~\ref{thm:tables} and Lemmas~\ref{lem:comp}--\ref{lem:b16} were
+confirmed independently by the referee (Section~\ref{sec:referee}). The
+column \#ext of Table~\ref{tab:six} was not.
+
+The complete data are in \texttt{tables/table6.tsv} and
+\texttt{tables/table7.tsv}. For every type they give the code, $T_H(4)$, the
+number of edges, $\omega$, $\alpha$ and the edge list. For every type with
+$T_H(4)<18$ they also give the number of $H$-free $(4,4)$-graphs on
+$T_H(4)-1$ vertices and one of them in graph6, which is the witness of the
+lower bound. Table~\ref{tab:eighteen} agrees with the report: the 32 codes in
+bold are its 32 ``extra'' omissions, and the SHA-256 fingerprint of the sorted
+list of the 104 codes is the one printed in the report
+(\texttt{logs/p17.log}).
+
+Some named graphs and their values:
+\begin{itemize}
+\item value 18: $C_6$ and the prism, $3K_2$, $C_4+K_2$, $2K_3$ and $K_{3,3}$;
+\item value 16: $P_4+K_2$;
+\item value 15: $P_6$, $C_5+K_1$ and the wheel $W_5$;
+\item value 14: the graphs $E$ and Bird, which the report~\cite{EPD} names as
+the two six-vertex graphs settled in arXiv:2606.06258;
+\item value 13: $C_5$ plus a pendant edge.
+\end{itemize}
+The list is in \texttt{logs/named6.log}.
+
+{\footnotesize
+% Table: the 52 six-vertex types with T < 18
+\begin{longtable}{@{}rlllcrcl@{}}
+\caption{The 52 graphs $H$ on six vertices with $T_H(4)<18$ (the graphs induced in $P_{17}$). Edges $ij$ join vertices $i$ and $j$. \#ext is the number of $H$-free $(4,4)$-graphs on $T_H(4)-1$ vertices, up to isomorphism (from our enumeration only; not checked independently); $P_{13}$ says whether $H$ is induced in $P_{13}$; the last column is the code of $\overline{H}$; co-$X$ denotes the complement of $X$. $^\dagger$Pendant edges at a vertex of degree 3 and at an adjacent vertex of degree 2 of the diamond.}\label{tab:six}\\
+$T$ & code & edges & name & $\omega,\alpha$ & \#ext & $P_{13}$ & $\overline H$\\ \hline
+\endfirsthead
+$T$ & code & edges & name & $\omega,\alpha$ & \#ext & $P_{13}$ & $\overline H$\\ \hline
+\endhead
+13 & \texttt{02b5} & \texttt{01 03 05 12 14 23} & $C_4$ + 2 adjacent pendants & 2,3 & 298 & yes & \texttt{1737}\\
+13 & \texttt{02bc} & \texttt{03 04 05 12 14 23} & $C_5$ + pendant & 2,3 & 11 & yes & \texttt{177a}\\
+13 & \texttt{02b7} & \texttt{01 02 03 05 12 14 23} & diamond + 2 pendants$^\dagger$ & 3,3 & 11 & yes & \texttt{02fb}\\
+13 & \texttt{02fa} & \texttt{02 04 05 12 13 14 23} & house + pendant & 3,3 & 44 & yes & \texttt{075d}\\
+13 & \texttt{02fb} & \texttt{01 02 04 05 12 13 14 23} & co-(diamond + 2 pendants$^\dagger$) & 3,3 & 11 & yes & \texttt{02b7}\\
+13 & \texttt{075d} & \texttt{01 03 04 05 13 15 23 24} & co-(house + pendant) & 3,3 & 44 & yes & \texttt{02fa}\\
+13 & \texttt{1737} & \texttt{01 02 03 05 12 15 23 24 34} & co-($C_4$ + 2 adjacent pendants) & 3,2 & 298 & yes & \texttt{02b5}\\
+13 & \texttt{177a} & \texttt{02 04 05 12 13 15 23 24 34} & co-($C_5$ + pendant) & 3,2 & 11 & yes & \texttt{02bc}\\
+14 & \texttt{0269} & \texttt{01 04 12 13 23} &  & 3,3 & 87 & no & \texttt{07df}\\
+14 & \texttt{0293} & \texttt{01 02 05 14 23} & $E$ (spider $S_{1,2,2}$) & 2,3 & 21 & no & \texttt{177b}\\
+14 & \texttt{026b} & \texttt{01 02 04 12 13 23} &  & 3,3 & 59 & no & \texttt{03bf}\\
+14 & \texttt{0279} & \texttt{01 04 05 12 13 23} &  & 3,3 & 175 & no & \texttt{07dd}\\
+14 & \texttt{0297} & \texttt{01 02 03 05 14 23} &  & 3,3 & 27 & no & \texttt{06fd}\\
+14 & \texttt{02ad} & \texttt{01 03 04 12 14 23} & house${}+K_1$ & 3,3 & 26 & yes & \texttt{075f}\\
+14 & \texttt{02b3} & \texttt{01 02 05 12 14 23} & net & 3,3 & 2456 & yes & \texttt{077b}\\
+14 & \texttt{02b6} & \texttt{02 03 05 12 14 23} & Bird & 3,3 & 68 & yes & \texttt{077d}\\
+14 & \texttt{027b} & \texttt{01 02 04 05 12 13 23} &  & 3,3 & 15 & no & \texttt{03bb}\\
+14 & \texttt{02af} & \texttt{01 02 03 04 12 14 23} &  & 3,3 & 32 & no & \texttt{02bf}\\
+14 & \texttt{02bd} & \texttt{01 03 04 05 12 14 23} &  & 3,3 & 4 & no & \texttt{06f5}\\
+14 & \texttt{02f6} & \texttt{02 03 05 12 13 14 23} &  & 3,3 & 52 & yes & \texttt{03bd}\\
+14 & \texttt{039b} & \texttt{01 02 04 05 14 15 23} &  & 3,3 & 246 & no & \texttt{02fe}\\
+14 & \texttt{039e} & \texttt{02 03 04 05 14 15 23} &  & 3,3 & 124 & no & \texttt{06fc}\\
+14 & \texttt{03bc} & \texttt{03 04 05 12 14 15 23} &  & 2,3 & 1 & no & \texttt{173c}\\
+14 & \texttt{0759} & \texttt{01 04 05 13 15 23 24} &  & 3,3 & 5 & yes & \texttt{077c}\\
+14 & \texttt{075c} & \texttt{03 04 05 13 15 23 24} & domino & 2,3 & 92 & no & \texttt{1735}\\
+14 & \texttt{02bf} & \texttt{01 02 03 04 05 12 14 23} &  & 3,3 & 32 & no & \texttt{02af}\\
+14 & \texttt{02fe} & \texttt{02 03 04 05 12 13 14 23} &  & 3,3 & 246 & no & \texttt{039b}\\
+14 & \texttt{03bb} & \texttt{01 02 04 05 12 14 15 23} &  & 3,3 & 15 & no & \texttt{027b}\\
+14 & \texttt{03bd} & \texttt{01 03 04 05 12 14 15 23} &  & 3,3 & 52 & yes & \texttt{02f6}\\
+14 & \texttt{06f5} & \texttt{01 03 05 12 13 14 23 24} &  & 3,3 & 4 & no & \texttt{02bd}\\
+14 & \texttt{06fc} & \texttt{03 04 05 12 13 14 23 24} &  & 3,3 & 124 & no & \texttt{039e}\\
+14 & \texttt{077c} & \texttt{03 04 05 12 13 15 23 24} &  & 3,3 & 5 & yes & \texttt{0759}\\
+14 & \texttt{1735} & \texttt{01 03 05 12 15 23 24 34} & co-domino & 3,2 & 92 & no & \texttt{075c}\\
+14 & \texttt{173c} & \texttt{03 04 05 12 15 23 24 34} &  & 3,2 & 1 & no & \texttt{03bc}\\
+14 & \texttt{03bf} & \texttt{01 02 03 04 05 12 14 15 23} &  & 3,3 & 59 & no & \texttt{026b}\\
+14 & \texttt{06fd} & \texttt{01 03 04 05 12 13 14 23 24} &  & 3,3 & 27 & no & \texttt{0297}\\
+14 & \texttt{075f} & \texttt{01 02 03 04 05 13 15 23 24} & co-(house${}+K_1$) & 3,3 & 26 & yes & \texttt{02ad}\\
+14 & \texttt{077b} & \texttt{01 02 04 05 12 13 15 23 24} & co-net & 3,3 & 2456 & yes & \texttt{02b3}\\
+14 & \texttt{077d} & \texttt{01 03 04 05 12 13 15 23 24} & co-Bird & 3,3 & 68 & yes & \texttt{02b6}\\
+14 & \texttt{07dd} & \texttt{01 03 04 05 13 14 15 23 24} &  & 3,3 & 175 & no & \texttt{0279}\\
+14 & \texttt{07df} & \texttt{01 02 03 04 05 13 14 15 23 24} &  & 3,3 & 87 & no & \texttt{0269}\\
+14 & \texttt{177b} & \texttt{01 02 04 05 12 13 15 23 24 34} & co-($E$ (spider $S_{1,2,2}$)) & 3,2 & 21 & no & \texttt{0293}\\
+15 & \texttt{02ac} & \texttt{03 04 12 14 23} & $C_5+K_1$ & 2,3 & 1 & no & \texttt{1b9f}\\
+15 & \texttt{02b4} & \texttt{03 05 12 14 23} & $P_6$ & 2,3 & 1 & yes & \texttt{1bbd}\\
+15 & \texttt{1b9f} & \texttt{01 02 03 04 05 14 15 23 25 34} & wheel $W_5$ & 3,2 & 1 & no & \texttt{02ac}\\
+15 & \texttt{1bbd} & \texttt{01 03 04 05 12 14 15 23 25 34} & co-$P_6$ & 3,2 & 1 & yes & \texttt{02b4}\\
+16 & \texttt{0291} & \texttt{01 05 14 23} & $P_4+K_2$ & 2,3 & 1 & no & \texttt{1bfe}\\
+16 & \texttt{039a} & \texttt{02 04 05 14 15 23} & $C_4$ + hanging $P_3$ & 2,3 & 2 & yes & \texttt{173d}\\
+16 & \texttt{02f9} & \texttt{01 04 05 12 13 14 23} & bowtie + pendant & 3,3 & 3 & yes & \texttt{06d7}\\
+16 & \texttt{06d7} & \texttt{01 02 03 05 13 14 23 24} & co-(bowtie + pendant) & 3,3 & 3 & yes & \texttt{02f9}\\
+16 & \texttt{173d} & \texttt{01 03 04 05 12 15 23 24 34} & co-($C_4$ + hanging $P_3$) & 3,2 & 2 & yes & \texttt{039a}\\
+16 & \texttt{1bfe} & \texttt{02 03 04 05 12 13 14 15 23 25 34} & co-($P_4+K_2$) & 3,2 & 1 & no & \texttt{0291}\\
+\end{longtable}
+
+% Table: the 104 six-vertex types with T = 18, by (omega, alpha)
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.84\textwidth}@{}}
+\caption{The 104 graphs $H$ on six vertices with $T_H(4)=18$ (the graphs not induced in $P_{17}$), grouped by $(\omega(H),\alpha(H))$. The 32 codes in bold have $\omega,\alpha\le 3$; the other 72 contain $K_4$ or $\overline{K_4}$.}\label{tab:eighteen}\\
+$(\omega,\alpha)$ & codes\\ \hline
+\endfirsthead
+$(\omega,\alpha)$ & codes\\ \hline
+\endhead
+(1,6) & \texttt{0000}\\
+(2,3) & \textbf{\texttt{0290}} \textbf{\texttt{0398}} \textbf{\texttt{03ba}} \textbf{\texttt{0758}} \textbf{\texttt{07dc}} \textbf{\texttt{0fdc}}\\
+(2,4) & \texttt{0024} \texttt{0025} \texttt{002c} \texttt{002d} \texttt{003c} \texttt{003d} \texttt{0066} \texttt{006a} \texttt{006e} \texttt{0078} \texttt{0079} \texttt{007a} \texttt{007e} \texttt{00ee} \texttt{00f6} \texttt{00fe} \texttt{01fe}\\
+(2,5) & \texttt{0001} \texttt{0003} \texttt{0007} \texttt{000f} \texttt{001f}\\
+(3,2) & \textbf{\texttt{1711}} \textbf{\texttt{1713}} \textbf{\texttt{1717}} \textbf{\texttt{19fe}} \textbf{\texttt{1bbc}} \textbf{\texttt{3dfe}}\\
+(3,3) & \textbf{\texttt{0268}} \textbf{\texttt{0278}} \textbf{\texttt{028f}} \textbf{\texttt{0296}} \textbf{\texttt{029f}} \textbf{\texttt{02ee}} \textbf{\texttt{02f8}} \textbf{\texttt{0399}} \textbf{\texttt{039f}} \textbf{\texttt{03be}} \textbf{\texttt{03fe}} \textbf{\texttt{06cf}} \textbf{\texttt{06d5}} \textbf{\texttt{06df}} \textbf{\texttt{06f4}} \textbf{\texttt{075b}} \textbf{\texttt{07de}} \textbf{\texttt{07fe}} \textbf{\texttt{0fdd}} \textbf{\texttt{0fdf}}\\
+(3,4) & \texttt{0023} \texttt{0027} \texttt{002f} \texttt{003f} \texttt{0067} \texttt{006b} \texttt{006f} \texttt{007b} \texttt{007f} \texttt{00ef} \texttt{00f7} \texttt{00ff} \texttt{01ff}\\
+(4,2) & \texttt{16f0} \texttt{16f1} \texttt{16f3} \texttt{16f7} \texttt{171f} \texttt{173e} \texttt{173f} \texttt{1777} \texttt{177e} \texttt{177f} \texttt{17fe} \texttt{19ff} \texttt{1bbf} \texttt{1bff} \texttt{1fdd} \texttt{1fdf} \texttt{3dff}\\
+(4,3) & \texttt{0267} \texttt{026f} \texttt{027f} \texttt{02ef} \texttt{02f7} \texttt{02ff} \texttt{03ff} \texttt{06ef} \texttt{06f7} \texttt{06ff} \texttt{077f} \texttt{07ff} \texttt{0fff}\\
+(5,2) & \texttt{16ef} \texttt{16ff} \texttt{17ff} \texttt{1fff} \texttt{3fff}\\
+(6,1) & \texttt{7fff}\\
+\end{longtable}
+
+% Table: the 116 seven-vertex types with T < 18, by T
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.86\textwidth}@{}}
+\caption{The 116 graphs $H$ on seven vertices with $T_H(4)<18$ (six-digit codes, bit 0 = pair 01, pairs in the order $01,02,\dots,06,12,\dots,56$). The other 928 have $T_H(4)=18$.}\label{tab:seven}\\
+$T$ & codes\\ \hline
+\endfirsthead
+$T$ & codes\\ \hline
+\endhead
+14 & \texttt{009a76} \texttt{009a77} \texttt{009af6} \texttt{009afa} \texttt{009afb} \texttt{009e77} \texttt{009e7c} \texttt{00a4ef} \texttt{00a4fa} \texttt{00abeb} \texttt{00ad74} \texttt{00adb9} \texttt{00adf8} \texttt{00adfc} \texttt{00af3b} \texttt{00beb7} \texttt{00beba} \texttt{00eef8} \texttt{01bd7c} \texttt{05cd76}\\
+15 & \texttt{009a57} \texttt{009a5c} \texttt{009a65} \texttt{009a67} \texttt{009a6d} \texttt{009a74} \texttt{009a75} \texttt{009a7c} \texttt{009ada} \texttt{009ae6} \texttt{009aeb} \texttt{009af2} \texttt{009af3} \texttt{009efb} \texttt{00a4ea} \texttt{00a4f9} \texttt{00a5f7} \texttt{00ab27} \texttt{00ab2d} \texttt{00ab2f} \texttt{00abea} \texttt{00abf9} \texttt{00ad35} \texttt{00ad77} \texttt{00ad7f} \texttt{00adbe} \texttt{00adfb} \texttt{00af3f} \texttt{00bebd} \texttt{00befa} \texttt{00e6fd} \texttt{00eef9} \texttt{00ef3f} \texttt{01bd6d} \texttt{01bd73} \texttt{01bd79} \texttt{01bd7a} \texttt{01d77d} \texttt{01df3b} \texttt{05cdf6}\\
+16 & \texttt{009a55} \texttt{009a64} \texttt{009a66} \texttt{009a72} \texttt{009aea} \texttt{009af9} \texttt{009e74} \texttt{00a474} \texttt{00a475} \texttt{00a4fb} \texttt{00ab26} \texttt{00ab67} \texttt{00ab6d} \texttt{00ab71} \texttt{00ab74} \texttt{00ab7d} \texttt{00abe6} \texttt{00abe9} \texttt{00abee} \texttt{00abfa} \texttt{00acf8} \texttt{00acfb} \texttt{00ad34} \texttt{00ad3d} \texttt{00ad76} \texttt{00ad7c} \texttt{00adb7} \texttt{00adba} \texttt{00adbc} \texttt{00af7d} \texttt{00bdb5} \texttt{00be75} \texttt{00be76} \texttt{00be7c} \texttt{00beb8} \texttt{00bebb} \texttt{00befd} \texttt{00e6ba} \texttt{00e6bd} \texttt{01bd74} \texttt{01bd78} \texttt{01bd7d} \texttt{01bf3b} \texttt{01d67c} \texttt{01d67d} \texttt{01d73f} \texttt{01def8} \texttt{01def9} \texttt{01df39} \texttt{01df7d} \texttt{05cdfa} \texttt{05debb}\\
+17 & \texttt{009a63} \texttt{00ad33} \texttt{01b5f7} \texttt{01b5fa}\\
+\end{longtable}
+}
+
+\section{Method and checks}\label{sec:method}
+
+\subsection{Generation without nauty or catalogue}
+The program \texttt{gen44.c} builds the $(4,4)$-graphs one order at a time.
+Let $G'$ be a $(4,4)$-graph on $n+1$ vertices and $v$ any vertex of it. Then
+$G'-v$ is a $(4,4)$-graph on $n$ vertices. The neighbourhood $N$ of $v$
+contains no triangle, and its non-neighbourhood contains no independent
+triple. Conversely, adding to a $(4,4)$-graph a vertex whose neighbourhood $N$
+satisfies these two conditions gives a $(4,4)$-graph. So extending every graph
+of order $n$ in every admissible way, and removing isomorphic copies, gives all
+graphs of order $n+1$. The admissible sets $N$ are enumerated by backtracking.
+
+Isomorphic copies are removed with a canonical form written for this purpose.
+It uses equitable partition refinement and individualisation, explores the
+whole search tree without automorphism pruning, and takes, among the leaves,
+the relabelled adjacency matrix whose sequence of rows (each row read as an
+integer) is lexicographically least. The canonical form
+of a graph is an isomorphic copy of it, so two non-isomorphic graphs are never
+merged. If the form were not invariant, the effect would be duplicate classes.
+Duplicates are excluded because the counts below equal the published ones.
+For every order and every graph, the program records which six- and
+seven-vertex types are induced. The whole run, orders 1 to 18 with both
+tables, takes about 70 seconds on one core.
+
+\subsection{Counts}
+The generation gives
+\[
+1,2,4,9,24,84,362,2079,14701,103706,546356,1449166,1184231,130816,640,2,1
+\]
+graphs on $n=1,\dots,17$ vertices, and none on 18. This is McKay's published
+list~\cite{McK}.
+
+\subsection{Same sets of graphs}
+For every order we compare the number of graphs and an order-independent
+fingerprint of the set of canonical forms (the sum and the xor of a 64-bit
+hash). These agree for three sources:
+\begin{itemize}
+\item our generation;
+\item McKay's catalogue of $(4,4)$-graphs~\cite{McK}, orders 8--17
+(\texttt{logs/canon\_mckay.log});
+\item nauty's \texttt{geng}~\cite{MP} with a pruning hook for $(4,4)$-graphs,
+\texttt{prune44.c}. It produced all orders 1--17 in one run of 23 minutes
+(\texttt{logs/canon\_geng.log}).
+\end{itemize}
+
+\subsection{Two classifiers}
+The programs \texttt{classify6.c} and \texttt{classify7.c} were written
+separately from \texttt{gen44.c}, for a pilot computation over McKay's
+catalogue. Run on the generated graphs, they give tables identical to those of
+\texttt{gen44}, type by type. Run on McKay's catalogue in the pilot, they gave
+the same tables.
+
+\subsection{Witnesses}
+The script \texttt{check\_witnesses.py} uses neither the type tables nor the
+canonical form of \texttt{gen44}. For each of the 168 witnesses (52 on six
+vertices and 116 on seven), it checks:
+\begin{itemize}
+\item that the witness has $T_H(4)-1$ vertices;
+\item that all its 4-subsets span neither $K_4$ nor $\overline{K_4}$;
+\item that none of its $k$-subsets lies in the orbit of the code of $H$, with
+the orbit built from scratch.
+\end{itemize}
+All 168 pass. The witnesses are in \texttt{witnesses/}.
+
+\subsection{Internal consistency}
+Both tables are invariant under complementation (Lemma~\ref{lem:comp}). The
+two tables respect heredity (Lemma~\ref{lem:her}): for every seven-vertex $H'$,
+$T_{H'}(4)$ is at least the maximum of $T_H(4)$ over its six-vertex induced
+subgraphs $H$. The value 18 occurs exactly for the types not induced in
+$P_{17}$ (Lemma~\ref{lem:p17}): 104 of 156 and 928 of 1044.
+
+\emph{Observation (from our computation only; not checked independently).}
+For 982 of the 1044 seven-vertex types $H'$, the value $T_{H'}(4)$ equals the
+maximum of $T_H(4)$ over the six-vertex induced subgraphs $H$ of $H'$.
+
+\subsection{Reproduction}
+\texttt{code/reproduce.sh} recompiles everything, reruns every step above
+except the optional ones, and compares each output with the files
+in \texttt{logs/}, \texttt{tables/}, \texttt{witnesses/} and
+\texttt{referee/}. This includes a quick step that compares the referee's
+values with ours and runs our witness checker on the referee's witnesses. It
+takes about 2 minutes on one core. Three steps are optional:
+\texttt{MCKAY=} compares with McKay's catalogue, \texttt{NAUTY=} compares with
+\texttt{geng}, and \texttt{REFEREE\_SAT=1} repeats the referee's SAT
+computation, which needs python-sat and takes about 25 minutes.
+
+\subsection{Independent verification by SAT}\label{sec:referee}
+A referee, a separate agent that had not taken part in the computation,
+recomputed the table by a different method. Its programs and outputs are in
+\texttt{referee/}.
+
+\emph{Encoding.} For a class $H$ and an order $n$, the formula has:
+\begin{itemize}
+\item one variable per pair of vertices;
+\item clauses forbidding every $K_4$ and every independent 4-set;
+\item one clause per labelled copy of $H$ on every $k$-subset;
+\item the lexicographic symmetry-breaking constraint $\mathrm{sb}_\ell$ of
+Codish, Miller, Prosser and Stuckey~\cite{CMPS}.
+\end{itemize}
+It was solved with CaDiCaL~1.9.5 through PySAT~\cite{PySAT}.
+
+\emph{Six-vertex classes.} For each of the 52 classes realised by $P_{17}$,
+the full encoding was solved for $n=12,13,\dots$ up to the first UNSAT. The
+last SAT model is a witness on $T-1$ vertices, and the UNSAT at $T$ is the
+upper bound. Each UNSAT took between 1.5 and 37 seconds.
+
+\emph{Seven-vertex classes.} For the 116 classes realised by $P_{17}$ the
+referee used a lazy version, adding the clauses for the copies of $H$ found in
+each model. Every added clause belongs to the full encoding, so the answers
+are the same.
+
+\emph{Results.} All 168 values agree with Tables~\ref{tab:six}
+and~\ref{tab:seven}. The other classes are omitted by the referee's own
+construction of $P_{17}$ and so have value 18 by Lemma~\ref{lem:p17}.
+
+\emph{Further checks by the referee.}
+\begin{itemize}
+\item Its own brute-force checker accepts its 168 witnesses and ours, and our
+checker accepts its witnesses (\texttt{logs/check\_referee.log}).
+\item Its 16-vertex witness for the four seven-vertex classes with value 17
+induces the same 76 six-vertex and 240 seven-vertex classes as $b_{16}$. With
+our canonical form we checked that it is in fact isomorphic to $b_{16}$.
+\item It checked Lemmas~\ref{lem:comp}--\ref{lem:b16}.
+\end{itemize}
+
+\emph{Validation of $\mathrm{sb}_\ell$.}
+\begin{itemize}
+\item For $n=5,6$ the number of SAT models equals a brute-force count (33 and
+178).
+\item Over all graphs with $5\le n\le 9$ generated by \texttt{geng}, every
+class has a labelled copy that satisfies $\mathrm{sb}_\ell$.
+\end{itemize}
+
+\emph{Limits.} The UNSAT answers rely on the correctness of CaDiCaL, and for
+$n>9$ on the theorem of~\cite{CMPS}. No DRAT certificates were produced. This
+risk is mitigated by the agreement with the exhaustive enumeration, which uses
+no SAT solver.
+
+\section{Structural observations (computation)}\label{sec:structure}
+
+Items 1--3 and 5 below follow from data that the referee confirmed. Item 4 does not.
+\begin{enumerate}
+\item \emph{Which graphs fall below 18.} By Lemma~\ref{lem:p17}, these are the
+graphs induced in $P_{17}$. The reason is the uniqueness of the extremal
+$(4,4)$-graph, not a property of~$H$.
+\item \emph{Ceiling and floor.} The largest value below 18 is 16 on six
+vertices and 17 on seven (Corollary~\ref{cor:no17}). The smallest value is 13
+on six vertices and 14 on seven. The eight six-vertex types with value 13
+come in four complementary pairs: $C_5$ plus a pendant edge, $C_4$ with
+pendant edges at two adjacent vertices, the diamond with pendant edges at a
+vertex of degree 3 and at an adjacent vertex of degree 2 (\texttt{02b7}), the
+house with a pendant, and their complements. Each of them is induced in every
+one of the $1\,184\,231$ $(4,4)$-graphs on 13 vertices.
+\item \emph{The Paley graph $P_{13}$.} It induces only 28 six-vertex types. It
+omits 24 of the 34 types with value 14, and so it is an explicit witness of
+$T_H(4)\ge14$ for them. It induces all eight types with value 13, as it must.
+\item \emph{Extremal graphs (observation, from our enumeration only; not
+checked independently).} The four types with value 15 ($P_6$, $C_5+K_1$
+and their complements) each have a unique extremal $(4,4)$-graph on 14
+vertices. $P_4+K_2$ and its complement each have a unique extremal graph on 15
+vertices. None of these extremal graphs is an induced subgraph of $P_{17}$ or
+of $b_{16}$ (\texttt{logs/extremal\_witnesses.log}). The extremal graph for
+$C_5+K_1$ is 7-regular with 49 edges. These statements, like the column \#ext
+of Table~\ref{tab:six}, rest on the completeness of our enumeration. The
+referee's SAT computation checked only the values, not the number of extremal
+graphs.
+\item \emph{Sparse graphs have the largest values.} The six-vertex types with
+value 15 or 16 are $P_6$, $C_5+K_1$, $P_4+K_2$, $C_4$ with a hanging $P_3$,
+the bowtie with a pendant edge, and their complements. We record this as an
+observation only.
+\end{enumerate}
+
+\section{Related work}\label{sec:related}
+
+\begin{itemize}
+\item \emph{Ramsey graphs.} The values $R(4,4)=18$, the uniqueness of the
+critical graph and the enumeration of all $(4,4)$-graphs are classical: see
+Radziszowski's survey~\cite{Rad}, Section~2.1, together with~\cite{GG},
+\cite{Ka} and~\cite{MR}. McKay's data page~\cite{McK} gives the counts and the
+catalogue.
+\item \emph{Ramsey numbers of hereditary classes.} Alecu, Atminas, Lozin and
+Zamaraev~\cite{AALZ} define $R_X(p,q)$ and study for which classes it grows
+linearly.
+\item \emph{Other uses of the classification.} Munemasa and
+Shinohara~\cite{MS} use the classification of $(4,4)$-graphs for a different
+quantity, the complementary Ramsey numbers.
+\item \emph{Search for earlier tables.} We searched the web, GitHub and the
+OEIS and found no table of $T_H(4)=R_{\mathrm{Free}(H)}(4,4)$ for graphs on six
+or seven vertices. This is a search result, not a claim of novelty.
+\item \emph{The report.} The working report~\cite{EPD} also proves an upper
+bound on the Erd\H{o}s--Hajnal exponent of $C_6$, using lexicographic powers of
+$P_{17}$. The present tables do not bear on that.
+\end{itemize}
+
+\section{How this was produced}\label{sec:how}
+
+This work was produced with AI agents: Claude Opus 5.5 (Anthropic) in Claude
+Code, coordinating Claude subagents.
+\begin{itemize}
+\item A first subagent (Claude Opus 5.5) identified the six-vertex types to which the report's
+table gives no value. It ran a pilot computation over McKay's catalogue with the classifiers
+\texttt{classify6.c} and \texttt{classify7.c}, and regenerated the catalogue
+up to 12 vertices with \texttt{geng}.
+\item A second subagent (Claude Opus 5.5) did the following:
+\begin{itemize}
+\item wrote the independent generator \texttt{gen44.c} with its own canonical
+form, and the witness checker;
+\item ran the cross-checks with McKay's catalogue and with \texttt{geng} for all
+orders;
+\item proved Lemmas~\ref{lem:p17} and~\ref{lem:b16};
+\item wrote this note.
+\end{itemize}
+\item A separate referee agent recomputed the whole table by a different
+method, SAT (CaDiCaL via python-sat, one clause per copy of $H$, with the
+symmetry breaking of Codish et al., validated by brute force), wrote its own
+$P_{17}$ and witness checker, and checked Lemmas~1--4. It found two minor
+issues in our notes (a transcription error in a column of an internal table,
+and an outdated citation), both fixed. Its programs and outputs are in
+\texttt{referee/}.
+\end{itemize}
+The human author chose to publish the result and did not check the proofs or
+the computations by hand. The programs, the logs and the referee's programs
+accompany this note.
+
+\begin{thebibliography}{99}
+\bibitem{AALZ} B.~Alecu, A.~Atminas, V.~Lozin and V.~Zamaraev, Graph classes
+with linear Ramsey numbers, arXiv:1910.12109.
+\bibitem{CMPS} M.~Codish, A.~Miller, P.~Prosser and P.~J. Stuckey,
+Constraints for symmetry breaking in graph representation, \emph{Constraints}
+\textbf{24} (2019), 1--24, doi:10.1007/s10601-018-9294-5.
+\bibitem{EPD} Erd\H{o}s Problem \#61: Erd\H{o}s--Hajnal conjecture --- working
+report (wave 7c, July 2026), \emph{Erd\H{o}s Problem a Day},
+\url{https://erdosproblemaday.com/report/61}.
+\bibitem{EH} P.~Erd\H{o}s and A.~Hajnal, Ramsey-type theorems, \emph{Discrete
+Appl. Math.} \textbf{25} (1989), 37--52.
+\bibitem{GG} R.~E. Greenwood and A.~M. Gleason, Combinatorial relations and
+chromatic graphs, \emph{Canad. J. Math.} \textbf{7} (1955), 1--7.
+\bibitem{Ka} J.~G. Kalbfleisch, \emph{Chromatic graphs and Ramsey's theorem},
+Ph.D. thesis, University of Waterloo, 1966.
+\bibitem{McK} B.~D. McKay, Ramsey graphs (data),
+\url{https://users.cecs.anu.edu.au/~bdm/data/ramsey.html}.
+\bibitem{MP} B.~D. McKay and A.~Piperno, Practical graph isomorphism, {II},
+\emph{J. Symbolic Comput.} \textbf{60} (2014), 94--112.
+\bibitem{MR} B.~D. McKay and S.~P. Radziszowski, A new upper bound for the
+Ramsey number $R(5,5)$, \emph{Australas. J. Combin.} \textbf{5} (1992), 13--20.
+\bibitem{MS} A.~Munemasa and M.~Shinohara, Complementary Ramsey numbers and
+Ramsey graphs, arXiv:1406.2050.
+\bibitem{PySAT} A.~Ignatiev, A.~Morgado and J.~Marques-Silva, PySAT: a Python
+toolkit for prototyping with SAT oracles, in \emph{Theory and Applications of
+Satisfiability Testing -- SAT 2018}, Lecture Notes in Comput. Sci.
+\textbf{10929}, Springer, 2018, 428--437, doi:10.1007/978-3-319-94144-8\_26.
+\bibitem{Rad} S.~P. Radziszowski, Small Ramsey numbers, \emph{Electron. J.
+Combin.}, Dynamic Survey DS1, revision~18 (24 April 2026).
+\end{thebibliography}
+
+\end{document}

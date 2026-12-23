@@ -1,0 +1,26 @@
+P6                                         code 02b4  T=15   complement 1bbd T=15
+C6                                         code 0758  T=18   complement 1bbc T=18
+P5+K1                                      code 006a  T=18   complement 1bbf T=18
+P4+K2                                      code 0291  T=16   complement 1bfe T=16
+2P3                                        code 0078  T=18   complement 1fdd T=18
+3K2                                        code 0290  T=18   complement 3dfe T=18
+C5+K1                                      code 02ac  T=15   complement 1b9f T=15
+C4+K2                                      code 0398  T=18   complement 19fe T=18
+2K3                                        code 1711  T=18   complement 0fdc T=18
+K3,3                                       code 0fdc  T=18   complement 1711 T=18
+prism K3xK2                                code 1bbc  T=18   complement 0758 T=18
+E = spider S(1,2,2)                        code 0293  T=14   complement 177b T=14
+Bird (bull + pendant at a horn)            code 02b6  T=14   complement 077d T=14
+bull+K1                                    code 006b  T=18   complement 077f T=18
+net (triangle with 3 pendants)             code 02b3  T=14   complement 077b T=14
+C5 + pendant                               code 02bc  T=13   complement 177a T=13
+domino                                     code 075c  T=14   complement 1735 T=14
+W5 (5-wheel)                               code 1b9f  T=15   complement 02ac T=15
+K_{1,5}                                    code 001f  T=18   complement 16ef T=18
+claw+K2                                    code 003c  T=18   complement 17fe T=18
+house+K1                                   code 02ad  T=14   complement 075f T=14
+C4 with pendants at adjacent vertices      code 02b5  T=13   complement 1737 T=13
+C4 with a hanging P3                       code 039a  T=16   complement 173d T=16
+bowtie + pendant at a non-centre vertex    code 02f9  T=16   complement 06d7 T=16
+diamond + pendants at adjacent deg-3/deg-2 code 02b7  T=13   complement 02fb T=13
+house + pendant at a base vertex           code 02fa  T=13   complement 075d T=13

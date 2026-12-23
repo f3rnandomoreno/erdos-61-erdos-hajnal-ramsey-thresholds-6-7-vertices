@@ -1,0 +1,6 @@
+# output of: for n in 5 6 7 8 9; do geng -q $n | sbtest; done   (one line per n)
+classes 34, without an sb representative: 0
+classes 156, without an sb representative: 0
+classes 1044, without an sb representative: 0
+classes 12346, without an sb representative: 0
+classes 274668, without an sb representative: 0

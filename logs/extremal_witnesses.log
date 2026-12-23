@@ -1,0 +1,15 @@
+P17-v is P17 minus a vertex: True | b16 is P17 minus a vertex: False
+P13 degrees [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6] edges 39
+P17 degrees [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] edges 68
+P17-v degrees [8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 7] edges 60
+b16 degrees [8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 7] edges 60
+type 0291 T=16 witness N@Sq[YRyV`[oX}mlZh_ degrees [8, 8, 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] edges 54 | induced in P17: False, in b16: False
+type 02ac T=15 witness MHOysu[huL|h{k}W? degrees [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7] edges 49 | induced in P17: False, in b16: False
+type 02b4 T=15 witness M@a\Rt{lee[dUmZT_ degrees [8, 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6] edges 49 | induced in P17: False, in b16: False
+type 02f9 T=16 witness NBjAhtobtPWdH\QrqVW degrees [8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6] edges 51 | induced in P17: False, in b16: False
+type 039a T=16 witness N@LIkYRZJetXlLqlYhW degrees [8, 8, 8, 8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 6, 6] edges 54 | induced in P17: False, in b16: False
+type 06d7 T=16 witness N@LIkYRZJeTXlKqlYhO degrees [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6] edges 51 | induced in P17: False, in b16: False
+type 173d T=16 witness NBjAhtobtPWdH\QrqVW degrees [8, 8, 8, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6] edges 51 | induced in P17: False, in b16: False
+type 1b9f T=15 witness MGCZZigsLJWrmguS? degrees [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6] edges 42 | induced in P17: False, in b16: False
+type 1bbd T=15 witness M@QIslghBkvKNKo{_ degrees [7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5, 5] edges 42 | induced in P17: False, in b16: False
+type 1bfe T=16 witness NxGxqTLSqhpRbTcjQkW degrees [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6] edges 51 | induced in P17: False, in b16: False

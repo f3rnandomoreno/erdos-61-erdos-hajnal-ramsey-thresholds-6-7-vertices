@@ -1,0 +1,7 @@
+6 vertices: referee classes 52, our classes with T<18 52, same set: True
+6 vertices: values that differ: 0; referee histogram {13: 8, 14: 34, 15: 4, 16: 6}
+6 vertices: referee witnesses accepted by our brute-force check: 52 of 52
+7 vertices: referee classes 116, our classes with T<18 116, same set: True
+7 vertices: values that differ: 0; referee histogram {14: 20, 15: 40, 16: 52, 17: 4}
+7 vertices: referee witnesses accepted by our brute-force check: 116 of 116
+problems: 0

@@ -1,0 +1,125 @@
+6-vertex types: gen44 156, classify6 156, identical tables: True
+7-vertex types: gen44 1044, classify7 1044, identical tables: True
+histogram 6-vertex: {13: 8, 14: 34, 15: 4, 16: 6, 18: 104}
+histogram 7-vertex: {14: 20, 15: 40, 16: 52, 17: 4, 18: 928}
+6-vertex table invariant under complement: True
+7-vertex table invariant under complement: True
+six-vertex types realised: P13 28, P17 52, P17-v 52, b16 76
+seven-vertex types realised: P17 116, P17-v 116, b16 240
+6: P17-v realises the same types as P17: True | b16 realises every type of P17: True
+7: P17-v realises the same types as P17: True | types of P17 missing in b16: 4
+6: T=18 exactly for the types omitted by P17: True
+7: T=18 exactly for the types omitted by P17: True
+7-vertex types with T=17: 009a63 00ad33 01b5f7 01b5fa | omitted by P17-v / b16: ['ny', 'ny', 'ny', 'ny']
+monotonicity T_H <= T_H' (H induced in H'): violations 0; T_H' = max over its 6-vertex subgraphs for 982 of 1044
+6-vertex types with T<18 all realised by P17: True  every type realised by P17 has T<18: True
+types with T=14 omitted by P13: 24 of 34
+types with T<=13 omitted by P13: 0
+types with T>=15 omitted by P13: 4
+
+code T  e  degrees w a comp  inP13 in(P17-v,b16) #H-free (4,4)-graphs of order 6..17   witness
+02b5 13  6 332211 2 3 1737  True  y,y        [83, 337, 1550, 6248, 12723, 5682, 298, 0, 0, 0, 0, 0, 0] K_CXHSuMU]]E
+02bc 13  6 322221 2 3 177a  True  y,y        [83, 332, 1434, 4503, 2772, 283, 11, 0, 0, 0, 0, 0, 0] KJaGxlYh]R[R
+02b7 13  7 433211 3 3 02fb  True  y,y        [83, 325, 1287, 3405, 2730, 369, 11, 0, 0, 0, 0, 0, 0] KKYWhTI`^f}]
+02fa 13  7 333221 3 3 075d  True  y,y        [83, 318, 1140, 2571, 2245, 630, 44, 0, 0, 0, 0, 0, 0] K_CXHSuMU]]E
+02fb 13  8 443221 3 3 02b7  True  y,y        [83, 325, 1287, 3405, 2730, 369, 11, 0, 0, 0, 0, 0, 0] K_C_x[uM]r[q
+075d 13  8 433222 3 3 02fa  True  y,y        [83, 318, 1140, 2571, 2245, 630, 44, 0, 0, 0, 0, 0, 0] K_CXHSuMU]]E
+1737 13  9 443322 3 2 02b5  True  y,y        [83, 337, 1550, 6248, 12723, 5682, 298, 0, 0, 0, 0, 0, 0] K_CXXlwmEF{e
+177a 13  9 433332 3 2 02bc  True  y,y        [83, 332, 1434, 4503, 2772, 283, 11, 0, 0, 0, 0, 0, 0] KGE?zPqhULRI
+0269 14  5 322210 3 3 07df  False y,y        [83, 336, 1666, 8747, 35723, 63201, 15964, 87, 0, 0, 0, 0, 0] LoLXaLjtneTwe^
+0293 14  5 322111 2 3 177b  False y,y        [83, 337, 1606, 7547, 24906, 32389, 5468, 21, 0, 0, 0, 0, 0] LKCiZt{lulThql
+026b 14  6 333210 3 3 03bf  False y,y        [83, 338, 1662, 8135, 27811, 36296, 6258, 59, 0, 0, 0, 0, 0] LPLjit[d]YyTi|
+0279 14  6 332211 3 3 07dd  False y,y        [83, 342, 1703, 8559, 30536, 42504, 8887, 175, 0, 0, 0, 0, 0] L@Oyrdl`~KvTvT
+0297 14  6 422211 3 3 06fd  False y,y        [83, 334, 1595, 7744, 27523, 38820, 7185, 27, 0, 0, 0, 0, 0] L`ChatfedKxerQ
+02ad 14  6 332220 3 3 075f  True  y,y        [83, 339, 1625, 7320, 20330, 19069, 2602, 26, 0, 0, 0, 0, 0] LkC_x\I`^x}u}[
+02b3 14  6 333111 3 3 077b  True  y,y        [83, 352, 1880, 11012, 49565, 103271, 45553, 2456, 0, 0, 0, 0, 0] L@LIjXqiliXYtI
+02b6 14  6 332211 3 3 077d  True  y,y        [83, 322, 1319, 4490, 9019, 7520, 1554, 68, 0, 0, 0, 0, 0] LBWhiXRi|jXtts
+027b 14  7 433211 3 3 03bb  False y,y        [83, 344, 1740, 8910, 30016, 32694, 3444, 15, 0, 0, 0, 0, 0] L`ChatfedKxerQ
+02af 14  7 433220 3 3 02bf  False y,y        [83, 341, 1680, 7911, 22649, 22644, 3355, 32, 0, 0, 0, 0, 0] LCXcxhXi}N]e}Q
+02bd 14  7 432221 3 3 06f5  False y,y        [83, 322, 1298, 3921, 5348, 2060, 160, 4, 0, 0, 0, 0, 0] L`ChatfedKxerQ
+02f6 14  7 333311 3 3 03bd  True  y,y        [83, 345, 1725, 8449, 25622, 27540, 4865, 52, 0, 0, 0, 0, 0] L_Kwhtbgujxu}k
+039b 14  7 432221 3 3 02fe  False y,y        [83, 334, 1510, 6003, 14784, 17276, 6044, 246, 0, 0, 0, 0, 0] LBWhiXRi|jXtts
+039e 14  7 422222 3 3 06fc  False y,y        [83, 340, 1647, 7752, 23657, 27672, 6122, 124, 0, 0, 0, 0, 0] LBWhiXRi|jXtts
+03bc 14  7 332222 2 3 173c  False y,y        [83, 339, 1631, 7114, 14311, 5723, 120, 1, 0, 0, 0, 0, 0] L@XZcmlmEU{StD
+0759 14  7 332222 3 3 077c  True  y,y        [83, 334, 1491, 5651, 11029, 6560, 727, 5, 0, 0, 0, 0, 0] LwCGgWQHyrvMpz
+075c 14  7 332222 2 3 1735  False y,y        [83, 344, 1692, 7824, 22104, 22935, 4866, 92, 0, 0, 0, 0, 0] L_C`Xgzo~HJzfu
+02bf 14  8 533221 3 3 02af  False y,y        [83, 341, 1680, 7911, 22649, 22644, 3355, 32, 0, 0, 0, 0, 0] L@OyrXqbdBqqoZ
+02fe 14  8 433321 3 3 039b  False y,y        [83, 334, 1510, 6003, 14784, 17276, 6044, 246, 0, 0, 0, 0, 0] LGCyrdmbcpsisR
+03bb 14  8 443221 3 3 027b  False y,y        [83, 344, 1740, 8910, 30016, 32694, 3444, 15, 0, 0, 0, 0, 0] LBj@ISqS[LPJ~?
+03bd 14  8 442222 3 3 02f6  True  y,y        [83, 345, 1725, 8449, 25622, 27540, 4865, 52, 0, 0, 0, 0, 0] L_C_x[uM]X}W~?
+06f5 14  8 433321 3 3 02bd  False y,y        [83, 322, 1298, 3921, 5348, 2060, 160, 4, 0, 0, 0, 0, 0] L_KqlLjevhzkzc
+06fc 14  8 333331 3 3 039e  False y,y        [83, 340, 1647, 7752, 23657, 27672, 6122, 124, 0, 0, 0, 0, 0] LGLXqlbdcqtDpL
+077c 14  8 333322 3 3 0759  True  y,y        [83, 334, 1491, 5651, 11029, 6560, 727, 5, 0, 0, 0, 0, 0] LK?JKpgdH~j}j{
+1735 14  8 333322 3 2 075c  False y,y        [83, 344, 1692, 7824, 22104, 22935, 4866, 92, 0, 0, 0, 0, 0] L_C`Xgzo~HJzfu
+173c 14  8 333322 3 2 03bc  False y,y        [83, 339, 1631, 7114, 14311, 5723, 120, 1, 0, 0, 0, 0, 0] L@XZcmlmEU{StD
+03bf 14  9 543222 3 3 026b  False y,y        [83, 338, 1662, 8135, 27811, 36296, 6258, 59, 0, 0, 0, 0, 0] L_GOzOtp^`ZWje
+06fd 14  9 443331 3 3 0297  False y,y        [83, 334, 1595, 7744, 27523, 38820, 7185, 27, 0, 0, 0, 0, 0] L@LIjXqa{j|Q|B
+075f 14  9 533322 3 3 02ad  True  y,y        [83, 339, 1625, 7320, 20330, 19069, 2602, 26, 0, 0, 0, 0, 0] L_C_x[uMUFzczC
+077b 14  9 444222 3 3 02b3  True  y,y        [83, 352, 1880, 11012, 49565, 103271, 45553, 2456, 0, 0, 0, 0, 0] LGCyrTsiMaqxbl
+077d 14  9 443322 3 3 02b6  True  y,y        [83, 322, 1319, 4490, 9019, 7520, 1554, 68, 0, 0, 0, 0, 0] LGLXqlbdcqtDpL
+07dd 14  9 443322 3 3 0279  False y,y        [83, 342, 1703, 8559, 30536, 42504, 8887, 175, 0, 0, 0, 0, 0] L@OyrXqbdBqqoZ
+07df 14 10 543332 3 3 0269  False y,y        [83, 336, 1666, 8747, 35723, 63201, 15964, 87, 0, 0, 0, 0, 0] LAKjIxqbLEQZpM
+177b 14 10 444332 3 2 0293  False y,y        [83, 337, 1606, 7547, 24906, 32389, 5468, 21, 0, 0, 0, 0, 0] LGE?zPqhULRI~?
+02ac 15  5 222220 2 3 1b9f  False y,y        [83, 351, 1897, 11368, 50153, 100901, 41123, 1062, 1, 0, 0, 0, 0] MHOysu[huL|h{k}W?
+02b4 15  5 222211 2 3 1bbd  True  y,y        [83, 337, 1591, 7258, 23769, 40958, 22043, 1495, 1, 0, 0, 0, 0] M@a\Rt{lee[dUmZT_
+1b9f 15 10 533333 3 2 02ac  False y,y        [83, 351, 1897, 11368, 50153, 100901, 41123, 1062, 1, 0, 0, 0, 0] MGCZZigsLJWrmguS?
+1bbd 15 10 443333 3 2 02b4  True  y,y        [83, 337, 1591, 7258, 23769, 40958, 22043, 1495, 1, 0, 0, 0, 0] M@QIslghBkvKNKo{_
+0291 16  4 221111 2 3 1bfe  False y,y        [83, 342, 1768, 10349, 53395, 165477, 174938, 26930, 164, 1, 0, 0, 0] N@Sq[YRyV`[oX}mlZh_
+039a 16  6 322221 2 3 173d  True  y,y        [83, 330, 1465, 5710, 14320, 17007, 6629, 783, 17, 2, 0, 0, 0] N@LIkYRZJetXlLqlYhW
+02f9 16  7 432221 3 3 06d7  True  y,y        [83, 334, 1566, 6969, 21360, 32387, 16558, 1927, 17, 3, 0, 0, 0] NBjAhtobtPWdH\QrqVW
+06d7 16  8 433321 3 3 02f9  True  y,y        [83, 334, 1566, 6969, 21360, 32387, 16558, 1927, 17, 3, 0, 0, 0] N@LIkYRZJeTXlKqlYhO
+173d 16  9 433332 3 2 039a  True  y,y        [83, 330, 1465, 5710, 14320, 17007, 6629, 783, 17, 2, 0, 0, 0] NBjAhtobtPWdH\QrqVW
+1bfe 16 11 444433 3 2 0291  False y,y        [83, 342, 1768, 10349, 53395, 165477, 174938, 26930, 164, 1, 0, 0, 0] NxGxqTLSqhpRbTcjQkW
+
+02b5 edges 01 03 05 12 14 23
+02bc edges 03 04 05 12 14 23
+02b7 edges 01 02 03 05 12 14 23
+02fa edges 02 04 05 12 13 14 23
+02fb edges 01 02 04 05 12 13 14 23
+075d edges 01 03 04 05 13 15 23 24
+1737 edges 01 02 03 05 12 15 23 24 34
+177a edges 02 04 05 12 13 15 23 24 34
+0269 edges 01 04 12 13 23
+0293 edges 01 02 05 14 23
+026b edges 01 02 04 12 13 23
+0279 edges 01 04 05 12 13 23
+0297 edges 01 02 03 05 14 23
+02ad edges 01 03 04 12 14 23
+02b3 edges 01 02 05 12 14 23
+02b6 edges 02 03 05 12 14 23
+027b edges 01 02 04 05 12 13 23
+02af edges 01 02 03 04 12 14 23
+02bd edges 01 03 04 05 12 14 23
+02f6 edges 02 03 05 12 13 14 23
+039b edges 01 02 04 05 14 15 23
+039e edges 02 03 04 05 14 15 23
+03bc edges 03 04 05 12 14 15 23
+0759 edges 01 04 05 13 15 23 24
+075c edges 03 04 05 13 15 23 24
+02bf edges 01 02 03 04 05 12 14 23
+02fe edges 02 03 04 05 12 13 14 23
+03bb edges 01 02 04 05 12 14 15 23
+03bd edges 01 03 04 05 12 14 15 23
+06f5 edges 01 03 05 12 13 14 23 24
+06fc edges 03 04 05 12 13 14 23 24
+077c edges 03 04 05 12 13 15 23 24
+1735 edges 01 03 05 12 15 23 24 34
+173c edges 03 04 05 12 15 23 24 34
+03bf edges 01 02 03 04 05 12 14 15 23
+06fd edges 01 03 04 05 12 13 14 23 24
+075f edges 01 02 03 04 05 13 15 23 24
+077b edges 01 02 04 05 12 13 15 23 24
+077d edges 01 03 04 05 12 13 15 23 24
+07dd edges 01 03 04 05 13 14 15 23 24
+07df edges 01 02 03 04 05 13 14 15 23 24
+177b edges 01 02 04 05 12 13 15 23 24 34
+02ac edges 03 04 12 14 23
+02b4 edges 03 05 12 14 23
+1b9f edges 01 02 03 04 05 14 15 23 25 34
+1bbd edges 01 03 04 05 12 14 15 23 25 34
+0291 edges 01 05 14 23
+039a edges 02 04 05 14 15 23
+02f9 edges 01 04 05 12 13 14 23
+06d7 edges 01 02 03 05 13 14 23 24
+173d edges 01 03 04 05 12 15 23 24 34
+1bfe edges 02 03 04 05 12 13 14 15 23 25 34

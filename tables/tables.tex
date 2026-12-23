@@ -1,0 +1,93 @@
+% Table: the 52 six-vertex types with T < 18
+\begin{longtable}{@{}rlllcrcl@{}}
+\caption{The 52 graphs $H$ on six vertices with $T_H(4)<18$ (the graphs induced in $P_{17}$). Edges $ij$ join vertices $i$ and $j$. \#ext is the number of $H$-free $(4,4)$-graphs on $T_H(4)-1$ vertices, up to isomorphism (from our enumeration only; not checked independently); $P_{13}$ says whether $H$ is induced in $P_{13}$; the last column is the code of $\overline{H}$; co-$X$ denotes the complement of $X$. $^\dagger$Pendant edges at a vertex of degree 3 and at an adjacent vertex of degree 2 of the diamond.}\label{tab:six}\\
+$T$ & code & edges & name & $\omega,\alpha$ & \#ext & $P_{13}$ & $\overline H$\\ \hline
+\endfirsthead
+$T$ & code & edges & name & $\omega,\alpha$ & \#ext & $P_{13}$ & $\overline H$\\ \hline
+\endhead
+13 & \texttt{02b5} & \texttt{01 03 05 12 14 23} & $C_4$ + 2 adjacent pendants & 2,3 & 298 & yes & \texttt{1737}\\
+13 & \texttt{02bc} & \texttt{03 04 05 12 14 23} & $C_5$ + pendant & 2,3 & 11 & yes & \texttt{177a}\\
+13 & \texttt{02b7} & \texttt{01 02 03 05 12 14 23} & diamond + 2 pendants$^\dagger$ & 3,3 & 11 & yes & \texttt{02fb}\\
+13 & \texttt{02fa} & \texttt{02 04 05 12 13 14 23} & house + pendant & 3,3 & 44 & yes & \texttt{075d}\\
+13 & \texttt{02fb} & \texttt{01 02 04 05 12 13 14 23} & co-(diamond + 2 pendants$^\dagger$) & 3,3 & 11 & yes & \texttt{02b7}\\
+13 & \texttt{075d} & \texttt{01 03 04 05 13 15 23 24} & co-(house + pendant) & 3,3 & 44 & yes & \texttt{02fa}\\
+13 & \texttt{1737} & \texttt{01 02 03 05 12 15 23 24 34} & co-($C_4$ + 2 adjacent pendants) & 3,2 & 298 & yes & \texttt{02b5}\\
+13 & \texttt{177a} & \texttt{02 04 05 12 13 15 23 24 34} & co-($C_5$ + pendant) & 3,2 & 11 & yes & \texttt{02bc}\\
+14 & \texttt{0269} & \texttt{01 04 12 13 23} &  & 3,3 & 87 & no & \texttt{07df}\\
+14 & \texttt{0293} & \texttt{01 02 05 14 23} & $E$ (spider $S_{1,2,2}$) & 2,3 & 21 & no & \texttt{177b}\\
+14 & \texttt{026b} & \texttt{01 02 04 12 13 23} &  & 3,3 & 59 & no & \texttt{03bf}\\
+14 & \texttt{0279} & \texttt{01 04 05 12 13 23} &  & 3,3 & 175 & no & \texttt{07dd}\\
+14 & \texttt{0297} & \texttt{01 02 03 05 14 23} &  & 3,3 & 27 & no & \texttt{06fd}\\
+14 & \texttt{02ad} & \texttt{01 03 04 12 14 23} & house${}+K_1$ & 3,3 & 26 & yes & \texttt{075f}\\
+14 & \texttt{02b3} & \texttt{01 02 05 12 14 23} & net & 3,3 & 2456 & yes & \texttt{077b}\\
+14 & \texttt{02b6} & \texttt{02 03 05 12 14 23} & Bird & 3,3 & 68 & yes & \texttt{077d}\\
+14 & \texttt{027b} & \texttt{01 02 04 05 12 13 23} &  & 3,3 & 15 & no & \texttt{03bb}\\
+14 & \texttt{02af} & \texttt{01 02 03 04 12 14 23} &  & 3,3 & 32 & no & \texttt{02bf}\\
+14 & \texttt{02bd} & \texttt{01 03 04 05 12 14 23} &  & 3,3 & 4 & no & \texttt{06f5}\\
+14 & \texttt{02f6} & \texttt{02 03 05 12 13 14 23} &  & 3,3 & 52 & yes & \texttt{03bd}\\
+14 & \texttt{039b} & \texttt{01 02 04 05 14 15 23} &  & 3,3 & 246 & no & \texttt{02fe}\\
+14 & \texttt{039e} & \texttt{02 03 04 05 14 15 23} &  & 3,3 & 124 & no & \texttt{06fc}\\
+14 & \texttt{03bc} & \texttt{03 04 05 12 14 15 23} &  & 2,3 & 1 & no & \texttt{173c}\\
+14 & \texttt{0759} & \texttt{01 04 05 13 15 23 24} &  & 3,3 & 5 & yes & \texttt{077c}\\
+14 & \texttt{075c} & \texttt{03 04 05 13 15 23 24} & domino & 2,3 & 92 & no & \texttt{1735}\\
+14 & \texttt{02bf} & \texttt{01 02 03 04 05 12 14 23} &  & 3,3 & 32 & no & \texttt{02af}\\
+14 & \texttt{02fe} & \texttt{02 03 04 05 12 13 14 23} &  & 3,3 & 246 & no & \texttt{039b}\\
+14 & \texttt{03bb} & \texttt{01 02 04 05 12 14 15 23} &  & 3,3 & 15 & no & \texttt{027b}\\
+14 & \texttt{03bd} & \texttt{01 03 04 05 12 14 15 23} &  & 3,3 & 52 & yes & \texttt{02f6}\\
+14 & \texttt{06f5} & \texttt{01 03 05 12 13 14 23 24} &  & 3,3 & 4 & no & \texttt{02bd}\\
+14 & \texttt{06fc} & \texttt{03 04 05 12 13 14 23 24} &  & 3,3 & 124 & no & \texttt{039e}\\
+14 & \texttt{077c} & \texttt{03 04 05 12 13 15 23 24} &  & 3,3 & 5 & yes & \texttt{0759}\\
+14 & \texttt{1735} & \texttt{01 03 05 12 15 23 24 34} & co-domino & 3,2 & 92 & no & \texttt{075c}\\
+14 & \texttt{173c} & \texttt{03 04 05 12 15 23 24 34} &  & 3,2 & 1 & no & \texttt{03bc}\\
+14 & \texttt{03bf} & \texttt{01 02 03 04 05 12 14 15 23} &  & 3,3 & 59 & no & \texttt{026b}\\
+14 & \texttt{06fd} & \texttt{01 03 04 05 12 13 14 23 24} &  & 3,3 & 27 & no & \texttt{0297}\\
+14 & \texttt{075f} & \texttt{01 02 03 04 05 13 15 23 24} & co-(house${}+K_1$) & 3,3 & 26 & yes & \texttt{02ad}\\
+14 & \texttt{077b} & \texttt{01 02 04 05 12 13 15 23 24} & co-net & 3,3 & 2456 & yes & \texttt{02b3}\\
+14 & \texttt{077d} & \texttt{01 03 04 05 12 13 15 23 24} & co-Bird & 3,3 & 68 & yes & \texttt{02b6}\\
+14 & \texttt{07dd} & \texttt{01 03 04 05 13 14 15 23 24} &  & 3,3 & 175 & no & \texttt{0279}\\
+14 & \texttt{07df} & \texttt{01 02 03 04 05 13 14 15 23 24} &  & 3,3 & 87 & no & \texttt{0269}\\
+14 & \texttt{177b} & \texttt{01 02 04 05 12 13 15 23 24 34} & co-($E$ (spider $S_{1,2,2}$)) & 3,2 & 21 & no & \texttt{0293}\\
+15 & \texttt{02ac} & \texttt{03 04 12 14 23} & $C_5+K_1$ & 2,3 & 1 & no & \texttt{1b9f}\\
+15 & \texttt{02b4} & \texttt{03 05 12 14 23} & $P_6$ & 2,3 & 1 & yes & \texttt{1bbd}\\
+15 & \texttt{1b9f} & \texttt{01 02 03 04 05 14 15 23 25 34} & wheel $W_5$ & 3,2 & 1 & no & \texttt{02ac}\\
+15 & \texttt{1bbd} & \texttt{01 03 04 05 12 14 15 23 25 34} & co-$P_6$ & 3,2 & 1 & yes & \texttt{02b4}\\
+16 & \texttt{0291} & \texttt{01 05 14 23} & $P_4+K_2$ & 2,3 & 1 & no & \texttt{1bfe}\\
+16 & \texttt{039a} & \texttt{02 04 05 14 15 23} & $C_4$ + hanging $P_3$ & 2,3 & 2 & yes & \texttt{173d}\\
+16 & \texttt{02f9} & \texttt{01 04 05 12 13 14 23} & bowtie + pendant & 3,3 & 3 & yes & \texttt{06d7}\\
+16 & \texttt{06d7} & \texttt{01 02 03 05 13 14 23 24} & co-(bowtie + pendant) & 3,3 & 3 & yes & \texttt{02f9}\\
+16 & \texttt{173d} & \texttt{01 03 04 05 12 15 23 24 34} & co-($C_4$ + hanging $P_3$) & 3,2 & 2 & yes & \texttt{039a}\\
+16 & \texttt{1bfe} & \texttt{02 03 04 05 12 13 14 15 23 25 34} & co-($P_4+K_2$) & 3,2 & 1 & no & \texttt{0291}\\
+\end{longtable}
+
+% Table: the 104 six-vertex types with T = 18, by (omega, alpha)
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.84\textwidth}@{}}
+\caption{The 104 graphs $H$ on six vertices with $T_H(4)=18$ (the graphs not induced in $P_{17}$), grouped by $(\omega(H),\alpha(H))$. The 32 codes in bold have $\omega,\alpha\le 3$; the other 72 contain $K_4$ or $\overline{K_4}$.}\label{tab:eighteen}\\
+$(\omega,\alpha)$ & codes\\ \hline
+\endfirsthead
+$(\omega,\alpha)$ & codes\\ \hline
+\endhead
+(1,6) & \texttt{0000}\\
+(2,3) & \textbf{\texttt{0290}} \textbf{\texttt{0398}} \textbf{\texttt{03ba}} \textbf{\texttt{0758}} \textbf{\texttt{07dc}} \textbf{\texttt{0fdc}}\\
+(2,4) & \texttt{0024} \texttt{0025} \texttt{002c} \texttt{002d} \texttt{003c} \texttt{003d} \texttt{0066} \texttt{006a} \texttt{006e} \texttt{0078} \texttt{0079} \texttt{007a} \texttt{007e} \texttt{00ee} \texttt{00f6} \texttt{00fe} \texttt{01fe}\\
+(2,5) & \texttt{0001} \texttt{0003} \texttt{0007} \texttt{000f} \texttt{001f}\\
+(3,2) & \textbf{\texttt{1711}} \textbf{\texttt{1713}} \textbf{\texttt{1717}} \textbf{\texttt{19fe}} \textbf{\texttt{1bbc}} \textbf{\texttt{3dfe}}\\
+(3,3) & \textbf{\texttt{0268}} \textbf{\texttt{0278}} \textbf{\texttt{028f}} \textbf{\texttt{0296}} \textbf{\texttt{029f}} \textbf{\texttt{02ee}} \textbf{\texttt{02f8}} \textbf{\texttt{0399}} \textbf{\texttt{039f}} \textbf{\texttt{03be}} \textbf{\texttt{03fe}} \textbf{\texttt{06cf}} \textbf{\texttt{06d5}} \textbf{\texttt{06df}} \textbf{\texttt{06f4}} \textbf{\texttt{075b}} \textbf{\texttt{07de}} \textbf{\texttt{07fe}} \textbf{\texttt{0fdd}} \textbf{\texttt{0fdf}}\\
+(3,4) & \texttt{0023} \texttt{0027} \texttt{002f} \texttt{003f} \texttt{0067} \texttt{006b} \texttt{006f} \texttt{007b} \texttt{007f} \texttt{00ef} \texttt{00f7} \texttt{00ff} \texttt{01ff}\\
+(4,2) & \texttt{16f0} \texttt{16f1} \texttt{16f3} \texttt{16f7} \texttt{171f} \texttt{173e} \texttt{173f} \texttt{1777} \texttt{177e} \texttt{177f} \texttt{17fe} \texttt{19ff} \texttt{1bbf} \texttt{1bff} \texttt{1fdd} \texttt{1fdf} \texttt{3dff}\\
+(4,3) & \texttt{0267} \texttt{026f} \texttt{027f} \texttt{02ef} \texttt{02f7} \texttt{02ff} \texttt{03ff} \texttt{06ef} \texttt{06f7} \texttt{06ff} \texttt{077f} \texttt{07ff} \texttt{0fff}\\
+(5,2) & \texttt{16ef} \texttt{16ff} \texttt{17ff} \texttt{1fff} \texttt{3fff}\\
+(6,1) & \texttt{7fff}\\
+\end{longtable}
+
+% Table: the 116 seven-vertex types with T < 18, by T
+\begin{longtable}{@{}c>{\raggedright\arraybackslash}p{0.86\textwidth}@{}}
+\caption{The 116 graphs $H$ on seven vertices with $T_H(4)<18$ (six-digit codes, bit 0 = pair 01, pairs in the order $01,02,\dots,06,12,\dots,56$). The other 928 have $T_H(4)=18$.}\label{tab:seven}\\
+$T$ & codes\\ \hline
+\endfirsthead
+$T$ & codes\\ \hline
+\endhead
+14 & \texttt{009a76} \texttt{009a77} \texttt{009af6} \texttt{009afa} \texttt{009afb} \texttt{009e77} \texttt{009e7c} \texttt{00a4ef} \texttt{00a4fa} \texttt{00abeb} \texttt{00ad74} \texttt{00adb9} \texttt{00adf8} \texttt{00adfc} \texttt{00af3b} \texttt{00beb7} \texttt{00beba} \texttt{00eef8} \texttt{01bd7c} \texttt{05cd76}\\
+15 & \texttt{009a57} \texttt{009a5c} \texttt{009a65} \texttt{009a67} \texttt{009a6d} \texttt{009a74} \texttt{009a75} \texttt{009a7c} \texttt{009ada} \texttt{009ae6} \texttt{009aeb} \texttt{009af2} \texttt{009af3} \texttt{009efb} \texttt{00a4ea} \texttt{00a4f9} \texttt{00a5f7} \texttt{00ab27} \texttt{00ab2d} \texttt{00ab2f} \texttt{00abea} \texttt{00abf9} \texttt{00ad35} \texttt{00ad77} \texttt{00ad7f} \texttt{00adbe} \texttt{00adfb} \texttt{00af3f} \texttt{00bebd} \texttt{00befa} \texttt{00e6fd} \texttt{00eef9} \texttt{00ef3f} \texttt{01bd6d} \texttt{01bd73} \texttt{01bd79} \texttt{01bd7a} \texttt{01d77d} \texttt{01df3b} \texttt{05cdf6}\\
+16 & \texttt{009a55} \texttt{009a64} \texttt{009a66} \texttt{009a72} \texttt{009aea} \texttt{009af9} \texttt{009e74} \texttt{00a474} \texttt{00a475} \texttt{00a4fb} \texttt{00ab26} \texttt{00ab67} \texttt{00ab6d} \texttt{00ab71} \texttt{00ab74} \texttt{00ab7d} \texttt{00abe6} \texttt{00abe9} \texttt{00abee} \texttt{00abfa} \texttt{00acf8} \texttt{00acfb} \texttt{00ad34} \texttt{00ad3d} \texttt{00ad76} \texttt{00ad7c} \texttt{00adb7} \texttt{00adba} \texttt{00adbc} \texttt{00af7d} \texttt{00bdb5} \texttt{00be75} \texttt{00be76} \texttt{00be7c} \texttt{00beb8} \texttt{00bebb} \texttt{00befd} \texttt{00e6ba} \texttt{00e6bd} \texttt{01bd74} \texttt{01bd78} \texttt{01bd7d} \texttt{01bf3b} \texttt{01d67c} \texttt{01d67d} \texttt{01d73f} \texttt{01def8} \texttt{01def9} \texttt{01df39} \texttt{01df7d} \texttt{05cdfa} \texttt{05debb}\\
+17 & \texttt{009a63} \texttt{00ad33} \texttt{01b5f7} \texttt{01b5fa}\\
+\end{longtable}
